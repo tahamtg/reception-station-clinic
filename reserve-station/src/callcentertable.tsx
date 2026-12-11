@@ -51,7 +51,7 @@ const CallCenterTable: React.FC = () => {
         const getPeople = async () => {
             try {
                 const res = await axios.get(
-                    "https://hedro.ir/api/get_info/"
+                    "http://127.0.0.1:8000/api/get_info/"
                 );
 
                 context?.setPeople(res.data);
@@ -63,7 +63,7 @@ const CallCenterTable: React.FC = () => {
         const getAbsentPeople = async () => {
             try {
                 const res = await axios.get(
-                    "https://hedro.ir/api/getAbcent/"
+                    "http://127.0.0.1:8000/api/getAbcent/"
                 );
 
                 setAbsentPeople(res.data);
@@ -157,7 +157,7 @@ const CallCenterTable: React.FC = () => {
     const delete_id = async (id: number) => {
         try {
             await axios.delete(
-                `https://hedro.ir/api/delete_info/${id}/`
+                `http://127.0.0.1:8000/api/delete_info/${id}/`
             );
 
             context.setPeople((prev) =>
@@ -183,7 +183,7 @@ const CallCenterTable: React.FC = () => {
             }
 
             const req = await axios.post(
-                `https://hedro.ir/api/confirm_info/${id}/`,
+                `http://127.0.0.1:8000/api/confirm_info/${id}/`,
                 {
                     name: person.name,
                     age: person.age,
@@ -215,7 +215,7 @@ const CallCenterTable: React.FC = () => {
     ) => {
         try {
             const up = await axios.patch(
-                `https://hedro.ir/api/update_info/${id}/`,
+                `http://127.0.0.1:8000/api/update_info/${id}/`,
                 {
                     name: args.name,
                     phone: args.phone,

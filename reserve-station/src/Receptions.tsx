@@ -30,7 +30,7 @@ const Receptions = () => {
     const getPeople = async () => {
         try {
             const response = await axios.get(
-                "https://hedro.ir/api/get_name/",
+                "http://127.0.0.1:8000/api/get_name/",
                 {
                     withCredentials: true,
                 }
@@ -58,7 +58,7 @@ const Receptions = () => {
         try {
 
             await axios.post(
-                "https://hedro.ir/api/Post_to_Consent/",
+                "http://127.0.0.1:8000/api/Post_to_Consent/",
                 {
                     name: person.name,
                     age: person.age,
@@ -98,7 +98,7 @@ const Receptions = () => {
         try {
 
             await axios.post(
-                "https://hedro.ir/api/Post_to_Abcent/",
+                "http://127.0.0.1:8000/api/Post_to_Abcent/",
                 {
                     name: person.name,
                     age: person.age,

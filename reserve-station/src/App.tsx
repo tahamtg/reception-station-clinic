@@ -37,11 +37,14 @@ const App = () => {
             />
 
             <Route
+                path="/sign"
+                element={<Sign />}
+            />
+
+            <Route
                 path="*"
                 element={
-                    <ProtectedLogin>
-
-                        <AuthUser>
+                    
 
                             <UserProvider>
 
@@ -52,12 +55,6 @@ const App = () => {
                                         <Layout>
 
                                             <Routes>
-
-                                                
-                                                <Route
-                                                    path="/sign"
-                                                    element={<Sign />}
-                                                />
 
                                                 <Route
                                                     path="/"
@@ -148,9 +145,7 @@ const App = () => {
 
                             </UserProvider>
 
-                        </AuthUser>
-
-                    </ProtectedLogin>
+                   
                 }
             />
 

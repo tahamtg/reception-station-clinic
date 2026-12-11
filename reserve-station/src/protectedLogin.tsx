@@ -37,7 +37,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
             try {
 
                 const auth = await axios.get(
-                    "https://hedro.ir/api/check_Auth/",
+                    "http://127.0.0.1:8000/api/check_Auth/",
                     {
                         withCredentials: true,
                     }
@@ -68,7 +68,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
         try {
 
             await axios.post(
-                "https://hedro.ir/api/Logout/",
+                "http://127.0.0.1:8000/api/Logout/",
                 {},
                 {
                     withCredentials: true,

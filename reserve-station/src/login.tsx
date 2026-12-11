@@ -50,7 +50,7 @@ const Login = () => {
             });
 
             const res = await axios.post(
-                "https://hedro.ir/api/login/",
+                "http://127.0.0.1:8000/api/login/",
                 users,
                 {
                     withCredentials: true
