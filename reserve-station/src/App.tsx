@@ -14,6 +14,8 @@ import Login from "./login";
 import Sign from "./sign";
 import Dashboard from "./dashboard";
 import ProtectedRoute, { UserProvider } from "./protectedRoute";
+import AuthUser from "./authUser";
+import ProtectedLogin from "./protectedLogin";
 import Receptions from "./Receptions";
 import { useContext } from "react";
 import { UserContext } from "./protectedRoute";
@@ -42,7 +44,9 @@ const App = () => {
             <Route
                 path="*"
                 element={
-                    
+                    <ProtectedLogin>
+
+                        <AuthUser>
 
                             <UserProvider>
 
@@ -143,7 +147,9 @@ const App = () => {
 
                             </UserProvider>
 
-                   
+                        </AuthUser>
+
+                    </ProtectedLogin>
                 }
             />
 

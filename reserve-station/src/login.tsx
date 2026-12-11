@@ -4,6 +4,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { authContext } from "./protectedLogin";
+import { Link } from "react-router-dom";
 
 interface Users {
     username: string;
@@ -136,6 +137,13 @@ const Login = () => {
                         })
                     }
                 />
+
+                <div className="login-sign-link">
+                    <span>مدیر هستید؟</span>
+                    <Link to="/sign">
+                        حساب باز کنید و کارکنان را عضو کنید!
+                    </Link>
+                </div>
 
                 {getError("password") && (
                     <span>
