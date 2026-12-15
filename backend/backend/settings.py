@@ -26,15 +26,15 @@ SECRET_KEY = 'django-insecure-$=*1vn&6tj*&v1cvzel6t%+t51%2q85_htg%p(uh2fibgh5^(d
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "hedro.ir",
-    "www.hedro.ir",
+    "ihosseinn.ir",
+    "www.ihosseinn.ir",
     "localhost",
     "127.0.0.1",
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "https://hedro.ir",
-    "https://www.hedro.ir",
+    "https://ihosseinn.ir",
+    "https://www.ihosseinn.ir",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
