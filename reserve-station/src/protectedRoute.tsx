@@ -32,7 +32,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             try {
 
                 const res = await axios.get(
-                    "http://127.0.0.1:8000/api/getUsers",
+                    "http://ihosseinn.ir/api/getUsers",
                     {
                         withCredentials: true,
                     }

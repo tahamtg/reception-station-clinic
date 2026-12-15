@@ -41,7 +41,7 @@ const PersonalAsistant: React.FC = () => {
         const getPersonalForAssistant = async () => {
             try {
                 const req = await axios.get<WhoIsAssistant[]>(
-                    "http://127.0.0.1:8000/api/get_personal_for_assistant/",
+                    "http://ihosseinn.ir/api/get_personal_for_assistant/",
                     {
                         withCredentials: true,
                     }

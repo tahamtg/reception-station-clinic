@@ -38,7 +38,7 @@ const Consent: React.FC = () => {
         try {
 
             const req = await axios.post(
-                `http://127.0.0.1:8000/api/update_service/${id}/`,
+                `http://ihosseinn.ir/api/update_service/${id}/`,
                 {
                     service: service
                 }
@@ -101,7 +101,7 @@ const Consent: React.FC = () => {
         try {
 
             await axios.delete(
-                `http://127.0.0.1:8000/api/delete_service/${personID}/`,
+                `http://ihosseinn.ir/api/delete_service/${personID}/`,
                 {
                     withCredentials: true,
                     data: {
@@ -129,7 +129,7 @@ const Consent: React.FC = () => {
             try {
 
                 const req = await axios.get(
-                    "http://127.0.0.1:8000/api/get_submit_info/"
+                    "http://ihosseinn.ir/api/get_submit_info/"
                 );
 
                 setAfrad(req.data);
@@ -208,7 +208,7 @@ const Consent: React.FC = () => {
 
     try {
         const req = await axios.post(
-            "http://127.0.0.1:8000/api/post_Asistant/",
+            "http://ihosseinn.ir/api/post_Asistant/",
             {
                 name: selectedPerson.name,
                 age: selectedPerson.age,
