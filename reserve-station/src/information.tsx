@@ -22,7 +22,7 @@ interface Photos {
     img_after: string | null;
 }
 
-const API = "https://hedro.ir";
+const API = "https://ihosseinn.ir";
 
 const PersonInfo: React.FC = () => {
 

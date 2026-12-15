@@ -37,7 +37,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
             try {
 
                 const auth = await axios.get(
-                    "http://ihosseinn.ir/api/check_Auth/",
+                    "https://ihosseinn.ir/api/check_Auth/",
                     {
                         withCredentials: true,
                     }
@@ -68,7 +68,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
         try {
 
             await axios.post(
-                "http://ihosseinn.ir/api/Logout/",
+                "https://ihosseinn.ir/api/Logout/",
                 {},
                 {
                     withCredentials: true,

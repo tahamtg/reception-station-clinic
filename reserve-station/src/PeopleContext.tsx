@@ -37,7 +37,7 @@ const PeopleProvider: React.FC<Children> = ({ children }) => {
         const getPeople = async () => {
             try {
                 const res = await axios.get(
-                    "http://ihosseinn.ir/api/get_info/"
+                    "https://ihosseinn.ir/api/get_info/"
                 );
 
                 setPeople(res.data);

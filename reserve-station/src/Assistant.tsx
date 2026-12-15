@@ -33,7 +33,7 @@ const Asistant = () => {
     const getPatients = async () => {
         try {
             const response = await axios.get(
-                "http://ihosseinn.ir/api/get_Asistants_personal/",
+                "https://ihosseinn.ir/api/get_Asistants_personal/",
                 {
                     withCredentials: true,
                 }
@@ -48,7 +48,7 @@ const Asistant = () => {
     const getAssistants = async () => {
         try {
             const response = await axios.get(
-                "http://ihosseinn.ir/api/get_Asistant/",
+                "https://ihosseinn.ir/api/get_Asistant/",
                 {
                     withCredentials: true,
                 }
@@ -90,7 +90,7 @@ const Asistant = () => {
             setSaving(true);
 
             await axios.post(
-                "http://ihosseinn.ir/api/post_asistant_with_Personal/",
+                "https://ihosseinn.ir/api/post_asistant_with_Personal/",
                 {
                     assistant: Number(username),
                     patient: selectedPatient.id,

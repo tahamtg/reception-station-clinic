@@ -32,7 +32,7 @@ const PhotoGraph = () => {
     const getPeople = async () => {
         try {
             const res = await axios.get(
-                "http://ihosseinn.ir/api/get_submit_info/"
+                "https://ihosseinn.ir/api/get_submit_info/"
             );
 
             setPeople(res.data);
@@ -48,7 +48,7 @@ const PhotoGraph = () => {
     const get_photo = async (personId: number) => {
         try {
             const res = await axios.get(
-                `http://ihosseinn.ir/api/get_Photos/${personId}/`
+                `https://ihosseinn.ir/api/get_Photos/${personId}/`
             );
 
             const photos: ImageUrl[] = res.data;
@@ -98,7 +98,7 @@ const PhotoGraph = () => {
 
         try {
             await axios.post(
-                `http://ihosseinn.ir/api/post_image/${personId}/`,
+                `https://ihosseinn.ir/api/post_image/${personId}/`,
                 formData
             );
 
@@ -115,7 +115,7 @@ const PhotoGraph = () => {
     ) => {
         try {
             await axios.delete(
-                `http://ihosseinn.ir/api/delete_photo/${personId}/${photo}/`
+                `https://ihosseinn.ir/api/delete_photo/${personId}/${photo}/`
             );
 
             await get_photo(personId);
@@ -144,7 +144,7 @@ const PhotoGraph = () => {
 
         try {
             await axios.patch(
-                `http://ihosseinn.ir/api/patch_photo/${personId}/${photo}/`,
+                `https://ihosseinn.ir/api/patch_photo/${personId}/${photo}/`,
                 formData
             );
 
@@ -232,7 +232,7 @@ const PhotoGraph = () => {
                                                             type: "before"
                                                         })
                                                     }
-                                                    src={`https://hedro.ir${beforePhoto}`}
+                                                    src={`https://ihosseinn.ir${beforePhoto}`}
                                                     alt="عکس قبل"
                                                 />
                                             </label>
@@ -255,7 +255,7 @@ const PhotoGraph = () => {
 
                                                             <img
                                                                 className="fullIMG"
-                                                                src={`https://hedro.ir${beforePhoto}`}
+                                                                src={`https://ihosseinn.ir${beforePhoto}`}
                                                                 alt="عکس قبل"
                                                             />
 
@@ -347,7 +347,7 @@ const PhotoGraph = () => {
                                                             type: "after"
                                                         })
                                                     }
-                                                    src={`https://hedro.ir${afterPhoto}`}
+                                                    src={`https://ihosseinn.ir${afterPhoto}`}
                                                     alt="عکس بعد"
                                                 />
                                             </label>
@@ -370,7 +370,7 @@ const PhotoGraph = () => {
 
                                                             <img
                                                                 className="fullIMG"
-                                                                src={`https://hedro.ir${afterPhoto}`}
+                                                                src={`https://ihosseinn.ir${afterPhoto}`}
                                                                 alt="عکس بعد"
                                                             />
 

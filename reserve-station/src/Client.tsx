@@ -105,7 +105,7 @@ const Client: React.FC = () => {
     const getPeople = async () => {
 
         const rqres = await axios.get(
-            "http://ihosseinn.ir/api/get_info/"
+            "https://ihosseinn.ir/api/get_info/"
         );
 
         console.log("GET DATA:", rqres.data);
@@ -143,7 +143,7 @@ const Client: React.FC = () => {
             });
 
             const res = await axios.post(
-                "http://ihosseinn.ir/api/post_info/",
+                "https://ihosseinn.ir/api/post_info/",
                 {
                     ...info,
                     age: Number(info.age),

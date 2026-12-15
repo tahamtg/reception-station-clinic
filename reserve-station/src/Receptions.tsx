@@ -30,7 +30,7 @@ const Receptions = () => {
     const getPeople = async () => {
         try {
             const response = await axios.get(
-                "http://ihosseinn.ir/api/get_name/",
+                "https://ihosseinn.ir/api/get_name/",
                 {
                     withCredentials: true,
                 }
@@ -58,7 +58,7 @@ const Receptions = () => {
         try {
 
             await axios.post(
-                "http://ihosseinn.ir/api/Post_to_Consent/",
+                "https://ihosseinn.ir/api/Post_to_Consent/",
                 {
                     name: person.name,
                     age: person.age,
@@ -98,7 +98,7 @@ const Receptions = () => {
         try {
 
             await axios.post(
-                "http://ihosseinn.ir/api/Post_to_Abcent/",
+                "https://ihosseinn.ir/api/Post_to_Abcent/",
                 {
                     name: person.name,
                     age: person.age,
