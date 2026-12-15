@@ -18,7 +18,7 @@ class Users(AbstractBaseUser, PermissionsMixin):
         ]
 
     username = models.CharField(unique=True, max_length=144)
-    role = models.CharField(choices=ROLE_CHOICES, blank=True, null=True)
+    role = models.CharField(choices=ROLE_CHOICES, max_length=30, blank=True, null=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     USERNAME_FIELD = "username"
