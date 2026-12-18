@@ -1,3 +1,4 @@
+from rest_framework import status
 from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -645,6 +646,13 @@ class CreateTokenCookie(TokenObtainPairView):
         print("LOGIN DATA:", request.data)
 
         response = super().post(request, *args, **kwargs)
+
+        if response.status_code != status.HTTP_200_OK:
+
+            return Response({
+                "original_error": response.data,
+                "message": "login-failed!"
+            },status=response.status_code)
 
         access_token = response.data["access"]
         refresh_token = response.data["refresh"]
