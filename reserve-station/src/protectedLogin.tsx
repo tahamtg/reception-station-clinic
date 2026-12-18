@@ -27,7 +27,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
 
     const [currentUser, setCurrentUser] = useState<CurrentUser>({
         username: "",
-        username_id: 0
+        username_id: 0,
     });
 
     useEffect(() => {
