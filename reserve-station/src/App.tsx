@@ -26,8 +26,6 @@ import { UserContext } from "./protectedRoute";
 
 const MainRoutes = () => {
 
-    const user = useContext(UserContext);
-
     return (
         <ProtectedLogin>
             <AuthUser>
