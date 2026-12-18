@@ -80,6 +80,7 @@ const ProtectedRoute: React.FC<children> = ({ children, allowedroles }) => {
     }
 
     return <>{children}</>;
+    
 };
 
 export default ProtectedRoute;

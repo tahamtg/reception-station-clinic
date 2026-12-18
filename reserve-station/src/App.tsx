@@ -1,4 +1,6 @@
 import { Routes, Route, Outlet } from "react-router-dom";
+import { useContext } from "react";
+
 import Client from "./Client";
 import PeopleProvider from "./PeopleContext";
 import Peoples from "./peopls";
@@ -13,32 +15,29 @@ import PhotoGraph from "./photographer";
 import Login from "./login";
 import Sign from "./sign";
 import Dashboard from "./dashboard";
-import ProtectedRoute, { UserProvider } from "./protectedRoute";
+import ProtectedRoute, { UserProvider, UserContext } from "./protectedRoute";
 import AuthUser from "./authUser";
 import ProtectedLogin from "./protectedLogin";
 import Receptions from "./Receptions";
 import PersonalAsistant from "./personal_Asistant";
 import Loading from "./Loading";
 import GlobalAxios from "./axios";
-import { useContext } from "react";
-import { UserContext } from "./protectedRoute";
 
 
 const MainRoutes = () => {
 
     return (
-        <ProtectedLogin>
-            <AuthUser>
-                <PeopleProvider>
-                    <CallCenterContext>
-                        <Layout>
-                            <Outlet />
-                        </Layout>
-                    </CallCenterContext>
-                </PeopleProvider>
-            </AuthUser>
-        </ProtectedLogin>
+        <AuthUser>
+            <PeopleProvider>
+                <CallCenterContext>
+                    <Layout>
+                        <Outlet />
+                    </Layout>
+                </CallCenterContext>
+            </PeopleProvider>
+        </AuthUser>
     );
+
 };
 
 
@@ -49,93 +48,109 @@ const App = () => {
             <Loading />
             <GlobalAxios />
 
-            <UserProvider>
+            <ProtectedLogin>
 
-                <Routes>
+                <UserProvider>
 
-                    <Route path="/login" element={<Login />} />
+                    <Routes>
 
-                    <Route path="/sign" element={<Sign />} />
+                        <Route path="/login" element={<Login />} />
 
-                    <Route element={<MainRoutes />}>
+                        <Route path="/sign" element={<Sign />} />
 
-                        <Route path="/" element={<Dashboard />} />
+                        <Route element={<MainRoutes />}>
 
-                        <Route path="/Client" element={<Client />} />
+                            <Route
+                                path="/"
+                                element={
+                                    <ProtectedRoute allowedroles={["CEO", "marketing"]}>
+                                        <Dashboard />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route path="/peoples" element={<Peoples />} />
+                            <Route
+                                path="/Client"
+                                element={<Client />}
+                            />
 
-                        <Route
-                            path="/consent"
-                            element={
-                                <ProtectedRoute allowedroles={["Consent"]}>
-                                    <Consent />
-                                </ProtectedRoute>
-                            }
-                        />
+                            <Route
+                                path="/peoples"
+                                element={<Peoples />}
+                            />
 
-                        <Route
-                            path="/Receptions"
-                            element={
-                                <ProtectedRoute allowedroles={["reception"]}>
-                                    <Receptions />
-                                </ProtectedRoute>
-                            }
-                        />
+                            <Route
+                                path="/consent"
+                                element={
+                                    <ProtectedRoute allowedroles={["Consent"]}>
+                                        <Consent />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route
-                            path="/Assistant"
-                            element={
-                                <ProtectedRoute allowedroles={["Assistant_Manager"]}>
-                                    <Assistant />
-                                </ProtectedRoute>
-                            }
-                        />
+                            <Route
+                                path="/Receptions"
+                                element={
+                                    <ProtectedRoute allowedroles={["reception"]}>
+                                        <Receptions />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route
-                            path="/photographer"
-                            element={
-                                <ProtectedRoute allowedroles={["photographer"]}>
-                                    <PhotoGraph />
-                                </ProtectedRoute>
-                            }
-                        />
+                            <Route
+                                path="/Assistant"
+                                element={
+                                    <ProtectedRoute allowedroles={["Assistant_Manager"]}>
+                                        <Assistant />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route
-                            path="/callcenter"
-                            element={
-                                <ProtectedRoute allowedroles={["callcenter"]}>
-                                    <CallCenter />
-                                </ProtectedRoute>
-                            }
-                        />
+                            <Route
+                                path="/photographer"
+                                element={
+                                    <ProtectedRoute allowedroles={["photographer"]}>
+                                        <PhotoGraph />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route
-                            path="/callcentertable"
-                            element={
-                                <ProtectedRoute allowedroles={["callcenter"]}>
-                                    <CallCenterTable />
-                                </ProtectedRoute>
-                            }
-                        />
+                            <Route
+                                path="/callcenter"
+                                element={
+                                    <ProtectedRoute allowedroles={["callcenter"]}>
+                                        <CallCenter />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route
-                            path="/assistant/:name"
-                            element={
-                                <AssistantUserRoute />
-                            }
-                        />
+                            <Route
+                                path="/callcentertable"
+                                element={
+                                    <ProtectedRoute allowedroles={["callcenter"]}>
+                                        <CallCenterTable />
+                                    </ProtectedRoute>
+                                }
+                            />
 
-                        <Route
-                            path="/peoples/:id"
-                            element={<PersonInfo />}
-                        />
+                            <Route
+                                path="/assistant/:name"
+                                element={<AssistantUserRoute />}
+                            />
 
-                    </Route>
+                            <Route
+                                path="/peoples/:id"
+                                element={<PersonInfo />}
+                            />
 
-                </Routes>
+                        </Route>
 
-            </UserProvider>
+                    </Routes>
+
+                </UserProvider>
+
+            </ProtectedLogin>
+
         </>
     );
 
@@ -146,9 +161,13 @@ const AssistantUserRoute = () => {
 
     const user = useContext(UserContext);
 
-    return user?.role === "Assistant"
+    if (!user) return null;
+
+    return user.role === "Assistant" ||
+        user.role === "CEO" ||
+        user.role === "marketing"
         ? <PersonalAsistant />
-        : null;
+        : <h1>شما اجازه دسترسی ندارید</h1>;
 
 };
 
