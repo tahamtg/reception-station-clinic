@@ -638,21 +638,17 @@ def get_personal_for_assistant(request):
     
     return Response(serializer.data)
     
-
 class CreateTokenCookie(TokenObtainPairView):
 
     def post(self, request, *args, **kwargs):
-
-        print("LOGIN DATA:", request.data)
 
         response = super().post(request, *args, **kwargs)
 
         if response.status_code != status.HTTP_200_OK:
 
             return Response({
-                "original_error": response.data,
-                "message": "login-failed!"
-            },status=response.status_code)
+                "message": "نام کاربری یا رمز عبور اشتباه است."
+            }, status=status.HTTP_401_UNAUTHORIZED)
 
         access_token = response.data["access"]
         refresh_token = response.data["refresh"]
@@ -674,8 +670,6 @@ class CreateTokenCookie(TokenObtainPairView):
             samesite="None",
             max_age=int(timedelta(days=60).total_seconds()),
         )
-
-        print("LOGIN RESPONSE:", response.data)
 
         return response
 
