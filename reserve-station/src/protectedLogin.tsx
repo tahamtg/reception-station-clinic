@@ -9,6 +9,7 @@ interface Children {
 interface CurrentUser {
     username: string;
     username_id: number;
+    role: string;
 }
 
 interface ContextContent {
@@ -28,6 +29,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
     const [currentUser, setCurrentUser] = useState<CurrentUser>({
         username: "",
         username_id: 0,
+        role: "",
     });
 
     useEffect(() => {
@@ -46,6 +48,7 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
                 setCurrentUser({
                     username: auth.data.username,
                     username_id: auth.data.username_id,
+                    role: auth.data.role
                 });
 
                 setIsAuth(auth.data.authenticate === true);
@@ -79,7 +82,8 @@ const ProtectedLogin: React.FC<Children> = ({ children }) => {
 
             setCurrentUser({
                 username: "",
-                username_id: 0
+                username_id: 0,
+                role: "",
             });
 
         } catch (e) {
