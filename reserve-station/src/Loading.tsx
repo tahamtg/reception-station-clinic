@@ -1,9 +1,11 @@
 import setLoading from "./LoadingStore";
+import './Loading.css'
 
 const Loading = () => {
-    const OnLoading = setLoading((state) => state.loading);
 
-    if (!OnLoading) return null;
+    const loading = setLoading((state) => state.loading);
+
+    if (!loading) return null;
 
     return <div className="spinner"></div>;
 };
